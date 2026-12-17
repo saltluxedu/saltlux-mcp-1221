@@ -1230,8 +1230,8 @@ footer { background: var(--deep-teal); }
   /* 운영자 수정 영역: 아래 따옴표에 실제 URL을 입력하면 버튼이 활성화됩니다. */
   const CLASS_LINKS = {
     materials: "", // 강사님 교육자료 링크
-    account: "",   // 내 실습 계정 확인 링크
-    survey: ""     // 교육 만족도 조사 링크
+    account: "https://docs.google.com/spreadsheets/u/1/d/1EgC6eXRfRPw_LEvnL2wmnSDu3hz7UJ2cqhQGPlChV3E/edit?usp=sharing",   // 내 실습 계정 확인 링크
+    survey: "https://docs.google.com/forms/d/e/1FAIpQLSfJ4aUH8X395AWx8E7vioKtzzg6yScBmoD5sNHsD23JSS1Cvg/viewform"     // 교육 만족도 조사 링크
   };
   document.querySelectorAll("a[data-link]").forEach(function(link) {
     const value = CLASS_LINKS[link.dataset.link].trim();
