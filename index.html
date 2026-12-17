@@ -846,8 +846,8 @@ footer p {
   }
 }
 
-/* 이번 과정: 교육자료 단일 카드, 링크 연결 전 비활성 상태 */
-#resources .resource-card { min-height: 0; }
+/* 교육자료 및 실습 계정 카드, 링크 연결 전 비활성 상태 */
+#resources .account-card { background: #ECF8F9; }
 #resources .resource-card p { margin-bottom: 20px; }
 .link-pending { opacity: .85; cursor: default; background: var(--soft); border: 1px solid var(--line); color: var(--muted); }
 .link-pending:hover { background: var(--soft); }
@@ -909,7 +909,7 @@ footer { background: var(--deep-teal); }
   </section>
   <!-- 상단 메뉴 -->
   <nav aria-label="교육 안내 목차">
-    <a href="#resources">교육자료</a>
+    <a href="#resources">교육자료 · 실습 계정</a>
     <a href="#overview">교육개요</a>
     <a href="#prepare">준비사항</a>
     <a href="#curriculum">커리큘럼</a>
@@ -918,20 +918,28 @@ footer { background: var(--deep-teal); }
     <a href="#survey">만족도 조사</a>
     <a href="#contact">문의</a>
   </nav>
-  <!-- 교육자료 -->
+  <!-- 교육자료 및 실습 계정 -->
   <section id="resources">
     <div class="heading">
       <p class="kicker">CLASS RESOURCES</p>
-      <h2>교육자료</h2>
-      <p>교육에 사용할 강의 및 실습 자료를 확인해 주세요.</p>
+      <h2>교육자료 · 실습 계정</h2>
+      <p>교육에 사용할 자료와 본인의 Claude 실습 계정을 확인해 주세요.</p>
     </div>
-    <article class="card soft resource-card">
-      <span class="resource-label">교육자료</span>
-      <h3>강사님 교육자료</h3>
-      <p>강의와 실습에 사용할 자료를 확인해 주세요.</p>
-     <a class="button primary-button link-pending" data-link="materials" data-live-label="교육자료 열기 ↗" aria-disabled="true" tabindex="-1">교육자료 열기 · 안내 예정</a>
-    </article>
-    <p class="resource-help">자료 열람이 어려우면 <a href="mailto:edu@saltlux.com">edu@saltlux.com</a>으로 문의해 주세요.</p>
+    <div class="grid">
+      <article class="card soft resource-card">
+        <span class="resource-label">교육자료</span>
+        <h3>강사님 교육자료</h3>
+        <p>강의와 실습에 사용할 자료를 확인해 주세요.</p>
+        <a class="button primary-button link-pending" data-link="materials" data-live-label="교육자료 열기 ↗" aria-disabled="true" tabindex="-1">교육자료 열기 · 안내 예정</a>
+      </article>
+      <article class="card resource-card account-card">
+        <span class="resource-label">실습 계정</span>
+        <h3>내 실습 계정 확인</h3>
+        <p>본인에게 배정된 Claude Pro 교육용 계정을 확인해 주세요.</p>
+        <a class="button primary-button link-pending" data-link="account" data-live-label="내 계정 확인 ↗" aria-disabled="true" tabindex="-1">내 계정 확인 · 안내 예정</a>
+      </article>
+    </div>
+    <p class="resource-help">자료 열람이나 계정 확인이 어려우면 <a href="mailto:edu@saltlux.com">edu@saltlux.com</a>으로 문의해 주세요.</p>
   </section>
   <!-- 교육개요 -->
   <section id="overview">
@@ -1222,6 +1230,7 @@ footer { background: var(--deep-teal); }
   /* 운영자 수정 영역: 아래 따옴표에 실제 URL을 입력하면 버튼이 활성화됩니다. */
   const CLASS_LINKS = {
     materials: "", // 강사님 교육자료 링크
+    account: "",   // 내 실습 계정 확인 링크
     survey: ""     // 교육 만족도 조사 링크
   };
   document.querySelectorAll("a[data-link]").forEach(function(link) {
